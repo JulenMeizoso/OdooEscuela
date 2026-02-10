@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_school_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list string="Estudiantes">
+                <field name="name"/>
+                <field name="surname"/>
+                <field name="student_gender"/>
+                <field name="student_age"/>
+                <field name="student_blood_group"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_school_teacher" model="ir.actions.act_window">
+    <field name="name">Profesores</field>
+    <field name="res_model">school.teacher</field>
+    <field name="view_mode">list,form</field>
+    </record>
+
+
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Estudiante">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nombre..."/>
+                        </h1>
+                        <h2>
+                            <field name="surname" placeholder="Apellido..."/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group string="Información Personal">
+                            <field name="student_day_of_birth"/>
+                            <field name="student_age"/>
+                            <field name="student_gender"/>
+                        </group>
+                        <group string="Información Médica">
+                            <field name="student_blood_group"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Estudiantes</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create new student
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_school_root"
+              name="Escuela"
+              web_icon="tu_modulo_escuela,static/description/icon.png"
+              action="action_school_student"/>
+    
+    <menuitem id="menu_school_root"
+          name="Escuela"
+          web_icon="tu_modulo_escuela,static/description/icon.png"/>
+
+    <menuitem id="menu_school_student"
+          name="Estudiantes"
+          parent="menu_school_root"
+          action="action_school_student"/>
+
+    <menuitem id="menu_school_teacher"
+          name="Profesores"
+          parent="menu_school_root"
+          action="action_school_teacher"/>
+
+              
+
+</odoo>
